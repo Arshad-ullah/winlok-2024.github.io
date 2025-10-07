@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Enhanced viewport for HarmonyOS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="winlok">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>winlok</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Preload CanvasKit if using Skia renderer -->
+  <link rel="preload" href="canvaskit/canvaskit.wasm" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="canvaskit/canvaskit.js" as="script">
+
+  <style>
+    .splash {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: #131313;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+
+    .logo {
+      width: 160px;
+      height: 80px;
+      margin-bottom: 30px;
+    }
+
+    .loading-container {
+      width: 80%;
+      max-width: 300px;
+      height: 10px;
+      background: #FFCE94;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .loading-bar {
+      height: 100%;
+      width: 0%;
+      background: #E58E27;
+      border-radius: 2px;
+      animation: loading 1.5s ease-in-out infinite;
+    }
+
+    @keyframes loading {
+      0% { width: 0%; }
+      50% { width: 70%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="splash" class="splash">
+    <img src="splash/img/image_used.png" class="logo" alt="App Logo">
+    <div class="loading-container">
+      <div class="loading-bar"></div>
+    </div>
+  </div>
+
+  <!-- Flutter App mounts here -->
+  <script src="flutter_bootstrap.js" async></script>
+
+  <script>
+    // When Flutter is ready, remove splash
+    window.addEventListener("flutter-first-frame", function () {
+      const splash = document.getElementById("splash");
+      if (splash) {
+        splash.style.opacity = "0";
+        setTimeout(() => splash.remove(), 300); 
+      }
+    });
+  </script>
+</body>
+</html>
